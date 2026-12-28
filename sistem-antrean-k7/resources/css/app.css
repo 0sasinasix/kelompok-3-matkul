@@ -1,0 +1,559 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+:root {
+    --clinic-green: #087443;
+    --clinic-green-dark: #075b36;
+    --clinic-background: #f3f6f4;
+    --queue-display-header: #08764d;
+    --queue-display-general: #176b51;
+    --queue-display-dental: #16847b;
+    --queue-display-physio: #ad1d66;
+    --queue-display-pharmacy: #0b6046;
+    --queue-display-canvas: #f7faf8;
+    --queue-display-ink: #244238;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--clinic-background);
+    color: #24332b;
+}
+
+.navbar-brand {
+    color: var(--clinic-green-dark);
+    font-weight: 700;
+}
+
+.navbar-brand:hover {
+    color: var(--clinic-green);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--clinic-green);
+    --bs-btn-border-color: var(--clinic-green);
+    --bs-btn-hover-bg: var(--clinic-green-dark);
+    --bs-btn-hover-border-color: var(--clinic-green-dark);
+    --bs-btn-active-bg: var(--clinic-green-dark);
+    --bs-btn-active-border-color: var(--clinic-green-dark);
+}
+
+.text-clinic {
+    color: var(--clinic-green-dark);
+}
+
+.app-sidebar {
+    min-height: calc(100vh - 57px);
+    background: #fff;
+    border-right: 1px solid #e2e9e4;
+}
+
+.sidebar-link {
+    display: block;
+    padding: 0.65rem 0.8rem;
+    color: #42544a;
+    border-radius: 0.5rem;
+    text-decoration: none;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    color: var(--clinic-green-dark);
+    background: #eaf4ee;
+}
+
+.content-card {
+    border: 1px solid #e4ebe6;
+    border-radius: 0.85rem;
+    box-shadow: 0 0.15rem 0.5rem rgb(21 56 37 / 4%);
+}
+
+.login-page {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    padding: 1.25rem;
+}
+
+.login-card {
+    width: min(100%, 30rem);
+}
+
+.display-page {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--queue-display-canvas);
+}
+
+.display-page > nav.navbar {
+    display: none;
+}
+
+.display-page > .container-fluid {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 !important;
+}
+
+.display-page > .container-fluid > .row {
+    min-height: 100vh;
+    margin: 0;
+}
+
+.display-page main.col {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: none;
+    padding: 0 !important;
+}
+
+.queue-display {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    gap: clamp(0.75rem, 1.25vw, 1.25rem);
+    padding: clamp(0.75rem, 2.1vw, 2.5rem);
+    color: var(--queue-display-ink);
+    font-family: Inter, "Segoe UI", system-ui, sans-serif;
+}
+
+.queue-display__header {
+    display: flex;
+    min-height: clamp(3.75rem, 5vw, 4.75rem);
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem clamp(0.8rem, 1.2vw, 1.4rem);
+    color: #fff;
+    background: var(--queue-display-header);
+}
+
+.queue-display__brand,
+.queue-display__brand-copy,
+.queue-display__clock {
+    display: flex;
+    align-items: center;
+}
+
+.queue-display__brand {
+    min-width: 0;
+    gap: 0.65rem;
+}
+
+.queue-display__brand-mark {
+    display: grid;
+    width: clamp(2rem, 2.5vw, 2.75rem);
+    aspect-ratio: 1;
+    flex: 0 0 auto;
+    place-items: center;
+    color: var(--queue-display-header);
+    background: #fff;
+    border-radius: 0.25rem;
+    font-size: clamp(1.6rem, 2vw, 2.1rem);
+    font-weight: 800;
+    line-height: 1;
+}
+
+.queue-display__brand-copy {
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.1;
+}
+
+.queue-display__brand-copy strong {
+    font-size: clamp(1rem, 1.35vw, 1.5rem);
+    letter-spacing: 0.025em;
+}
+
+.queue-display__brand-copy small {
+    margin-top: 0.2rem;
+    font-size: clamp(0.55rem, 0.68vw, 0.75rem);
+    letter-spacing: 0.03em;
+}
+
+.queue-display__clock {
+    justify-content: flex-end;
+    gap: clamp(0.45rem, 1vw, 1.1rem);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.queue-display__clock > span:first-child {
+    font-size: clamp(0.7rem, 0.95vw, 1rem);
+}
+
+.queue-display__clock strong {
+    font-size: clamp(1.15rem, 1.7vw, 1.8rem);
+    font-variant-numeric: tabular-nums;
+}
+
+.queue-display__timezone {
+    font-size: clamp(0.6rem, 0.75vw, 0.8rem);
+    font-weight: 600;
+}
+
+.queue-display__polies {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.65rem, 1vw, 1.1rem);
+}
+
+.queue-display__poli {
+    min-width: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #dce8e2;
+    border-radius: 0.65rem;
+    box-shadow: 0 0.15rem 0.45rem rgb(22 59 43 / 7%);
+}
+
+.queue-display__poli-header,
+.queue-display__pharmacy-header {
+    display: flex;
+    min-height: clamp(2.5rem, 3vw, 3.2rem);
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.45rem 0.8rem;
+    color: #fff;
+}
+
+.queue-display__poli--general .queue-display__poli-header {
+    background: var(--queue-display-general);
+}
+
+.queue-display__poli--dental .queue-display__poli-header {
+    background: var(--queue-display-dental);
+}
+
+.queue-display__poli--physio .queue-display__poli-header {
+    background: var(--queue-display-physio);
+}
+
+.queue-display__poli-header h2,
+.queue-display__pharmacy-header h2 {
+    overflow: hidden;
+    margin: 0;
+    font-size: clamp(0.9rem, 1.15vw, 1.25rem);
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.queue-display__poli-icon,
+.queue-display__pharmacy-icon {
+    display: grid;
+    width: clamp(1.4rem, 1.65vw, 1.8rem);
+    aspect-ratio: 1;
+    flex: 0 0 auto;
+    place-items: center;
+    color: #fff;
+    background: rgb(255 255 255 / 17%);
+    border: 1px solid rgb(255 255 255 / 38%);
+    border-radius: 50%;
+    font-size: clamp(0.85rem, 1.1vw, 1.2rem);
+    font-weight: 700;
+    line-height: 1;
+}
+
+.queue-display__poli-body {
+    display: flex;
+    height: calc(100% - clamp(2.5rem, 3vw, 3.2rem));
+    min-height: 11.5rem;
+    flex-direction: column;
+    padding: clamp(0.65rem, 1vw, 1.1rem);
+}
+
+.queue-display__label-row {
+    display: flex;
+    min-height: 1.6rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    color: #43544d;
+    font-size: clamp(0.62rem, 0.78vw, 0.83rem);
+    font-weight: 700;
+    letter-spacing: 0.055em;
+}
+
+.queue-display__sound {
+    display: inline-grid;
+    width: clamp(1.3rem, 1.6vw, 1.7rem);
+    aspect-ratio: 1;
+    flex: 0 0 auto;
+    place-items: center;
+    color: #fff;
+    background: var(--queue-display-general);
+    border-radius: 50%;
+}
+
+.queue-display__sound svg {
+    width: 68%;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.queue-display__current {
+    display: grid;
+    min-height: clamp(4.25rem, 7vw, 7.5rem);
+    flex: 1 1 auto;
+    place-items: center;
+    margin-top: 0.3rem;
+    border: 1px solid;
+    border-radius: 0.55rem;
+    font-size: clamp(2rem, 4.3vw, 4.65rem);
+    font-weight: 750;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.queue-display__current--general {
+    color: #256c50;
+    background: #e9f4ed;
+    border-color: #a6cbb4;
+}
+
+.queue-display__current--dental {
+    color: #19786f;
+    background: #e5f3f1;
+    border-color: #a2d1cb;
+}
+
+.queue-display__current--physio {
+    color: #a82061;
+    background: #faedf2;
+    border-color: #e8b3c9;
+}
+
+.queue-display__serving {
+    display: flex;
+    min-height: 1.55rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-top: 0.3rem;
+    color: #236d50;
+    background: #edf7f0;
+    border-radius: 999px;
+    font-size: clamp(0.65rem, 0.8vw, 0.85rem);
+    font-weight: 600;
+}
+
+.queue-display__serving > span {
+    width: 0.38rem;
+    aspect-ratio: 1;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.queue-display__next {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.55rem;
+}
+
+.queue-display__next span {
+    color: #52625b;
+    font-size: clamp(0.6rem, 0.7vw, 0.75rem);
+    font-weight: 600;
+}
+
+.queue-display__next strong {
+    color: var(--queue-display-ink);
+    font-size: clamp(1rem, 1.4vw, 1.5rem);
+    font-variant-numeric: tabular-nums;
+}
+
+.queue-display__pharmacy {
+    display: flex;
+    min-height: clamp(12rem, 21vw, 14.75rem);
+    flex: 0 0 auto;
+    flex-direction: column;
+    overflow: hidden;
+    color: #fff;
+    background: var(--queue-display-pharmacy);
+    border-radius: 0.65rem;
+}
+
+.queue-display__pharmacy-header {
+    min-height: clamp(2.5rem, 3vw, 3.2rem);
+    padding-left: 0.8rem;
+}
+
+.queue-display__pharmacy-icon {
+    width: auto;
+    min-width: 1.55rem;
+    padding: 0 0.25rem;
+    font-size: 0.68rem;
+    font-weight: 800;
+}
+
+.queue-display__pharmacy-body {
+    display: grid;
+    min-height: 0;
+    flex: 1 1 auto;
+    grid-template-columns: minmax(12rem, 0.9fr) minmax(0, 2.1fr);
+    gap: clamp(0.75rem, 1.3vw, 1.4rem);
+    padding: 0 clamp(0.65rem, 1vw, 1.1rem) clamp(0.65rem, 1vw, 1.1rem);
+}
+
+.queue-display__pharmacy-current {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(0.55rem, 0.9vw, 0.95rem);
+    color: var(--queue-display-ink);
+    background: #fff;
+    border: 1px solid #aad0ba;
+    border-radius: 0.55rem;
+}
+
+.queue-display__pharmacy-serving {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: #46574f;
+    font-size: clamp(0.57rem, 0.72vw, 0.75rem);
+    font-weight: 700;
+    letter-spacing: 0.035em;
+}
+
+.queue-display__pharmacy-number {
+    margin-top: 0.4rem;
+    color: #216a4d;
+    font-size: clamp(2rem, 4vw, 4.5rem);
+    font-weight: 750;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.queue-display__pharmacy-waiting {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.queue-display__pharmacy-waiting h3 {
+    margin: 0 0 0.35rem;
+    color: rgb(255 255 255 / 78%);
+    font-size: clamp(0.62rem, 0.78vw, 0.8rem);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+.queue-display__pharmacy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.4rem, 0.7vw, 0.75rem);
+}
+
+.queue-display__pharmacy-ticket {
+    display: grid;
+    min-height: clamp(2.35rem, 4vw, 4rem);
+    place-items: center;
+    color: #fff;
+    background: rgb(255 255 255 / 13%);
+    border: 1px solid rgb(255 255 255 / 17%);
+    border-radius: 0.45rem;
+    font-size: clamp(1rem, 1.65vw, 1.8rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1050px) {
+    .queue-display__polies {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .queue-display__poli--physio {
+        grid-column: 1 / -1;
+    }
+
+    .queue-display__poli-body {
+        min-height: 13rem;
+    }
+}
+
+@media (max-width: 650px) {
+    .queue-display__header {
+        align-items: flex-start;
+    }
+
+    .queue-display__clock {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        column-gap: 0.4rem;
+        row-gap: 0.1rem;
+    }
+
+    .queue-display__clock > span:first-child {
+        width: 100%;
+    }
+
+    .queue-display__polies {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .queue-display__poli--physio {
+        grid-column: auto;
+    }
+
+    .queue-display__poli-body {
+        min-height: 12rem;
+    }
+
+    .queue-display__pharmacy {
+        min-height: 17rem;
+    }
+
+    .queue-display__pharmacy-body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .queue-display__pharmacy-current {
+        min-height: 7.5rem;
+    }
+}
+
+@media (max-height: 760px) and (min-width: 1051px) {
+    .queue-display__poli-body {
+        min-height: 9rem;
+    }
+
+    .queue-display__pharmacy {
+        min-height: 11rem;
+    }
+}
+
+@media print {
+    body {
+        background: #fff;
+    }
+
+    nav,
+    .app-sidebar,
+    .no-print,
+    main > .alert {
+        display: none !important;
+    }
+
+    main {
+        padding: 0 !important;
+    }
+
+    .ticket-card {
+        border: 0;
+        box-shadow: none;
+    }
+}
